@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Tanita 🌅</title>
+    <style>
+        :root {
+            --sky-top: #ff7e5f;
+            --sky-bottom: #feb47b;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b, #ffcc33);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ESCENARIO: El Atardecer */
+        .sun {
+            position: absolute;
+            bottom: 20%;
+            width: 150px;
+            height: 150px;
+            background: #fff5e6;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #ffd27d;
+        }
+
+        /* EL ÁRBOL */
+        .tree {
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            width: 20px;
+            height: 300px;
+            background: #4d2600;
+            z-index: 5;
+        }
+        .tree::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -110px;
+            width: 250px;
+            height: 200px;
+            background: #2d5a27;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* COLUMPIOS */
+        .rope {
+            position: absolute;
+            width: 2px;
+            height: 120px;
+            background: #331a00;
+            top: 20px;
+            transform-origin: top center;
+            animation: swing 3s infinite ease-in-out;
+        }
+        .rope.left { left: -40px; }
+        .rope.right { left: 40px; }
+
+        .seat {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            height: 8px;
+            background: #331a00;
+            left: -14px;
+        }
+
+        /* MUÑEQUITOS */
+        .person {
+            position: absolute;
+            bottom: 8px;
+            width: 12px;
+            height: 25px;
+            background: #000;
+            border-radius: 5px;
+            left: 9px;
+        }
+        .person::after {
+            content: '👤';
+            font-size: 15px;
+            position: absolute;
+            top: -15px;
+            left: -3px;
+        }
+
+        @keyframes swing {
+            0% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(-10deg); }
+        }
+
+        /* NUBES DE TEXTO (INTERACTIVO) */
+        .cloud-container {
+            position: absolute;
+            top: 15%;
+            width: 80%;
+            max-width: 500px;
+            z-index: 100;
+        }
+
+        .cloud {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 100px;
+            position: relative;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.05);
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s;
+        }
+
+        .btn-next {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: #ff7e5f;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* TEXTO ESTÁTICO */
+        .static-poem {
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            width: 250px;
+            font-size: 0.85em;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            font-style: italic;
+        }
+
+        /* ELEMENTOS VOLADORES */
+        .butterfly { position: absolute; animation: fly 10s infinite linear; font-size: 20px; }
+        @keyframes fly {
+            0% { transform: translate(0,0) rotate(0); }
+            50% { transform: translate(100px, -50px) rotate(20deg); }
+            100% { transform: translate(200px, 0) rotate(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sun"></div>
+
+    <div class="tree">
+        <div class="rope left">
+            <div class="seat"><div class="person"></div></div>
+        </div>
+        <div class="rope right">
+            <div class="seat"><div class="person"></div></div>
+        </div>
+    </div>
+
+    <div class="static-poem">
+        "Nita, tenerte a mi lado es como ver una puesta de sol eterna: siempre tan hermosa, tan cálida... Te amo con esa misma luz infinita."
+    </div>
+
+    <div class="cloud-container">
+        <div class="cloud" id="cloud-box">
+            <p id="texto-carta">Nita… mi Tanita hermosa,<br><br>No sé ni por dónde empezar... (Haz clic para leer)</p>
+            <button class="btn-next" onclick="siguienteParte()">Siguiente Nube ☁️</button>
+        </div>
+    </div>
+
+    <div class="butterfly" style="top:20%; left:15%;">🦋</div>
+    <div class="butterfly" style="top:40%; left:50%; animation-delay: 2s;">🐦</div>
+
+    <script>
+        const fragmentos = [
+            "Volverte a ver, volver a escucharte... sigue siendo igual de fuerte que la primera vez. Mi corazón se acelera igual, sonrío como idiota sin poder evitarlo. Eres de las pocas personas que todavía logra ponerme nervioso.",
+            "Sé que tenemos un pasado, con días preciosos y otros que duelen. No quiero borrarlo, es parte de lo que somos. Por eso, porque te amo, estoy aquí tratando de conocerte de nuevo, desde donde estamos ahora.",
+            "Quiero descubrir a la nueva Nita, a esa mujer increíble en la que te has convertido. Esa niña que sigue teniendo la misma luz en los ojos, pero con una madurez que me enamora aún más.",
+            "No tengo prisa. Solo deseo estar a tu lado mientras las cosas se van dando. Porque cuando te amo como yo, lo más importante no es 'tenerte', sino verte feliz, aunque sea de cerca o de lejos.",
+            "Eres mi complemento, Nita. Cuando estás cerca todo tiene más color, más sentido, más calor. Y cuando no estás, sigo llevando un pedacito de ti en todo lo que hago.",
+            "Mi amor por ti no es nostalgia ni capricho. Es real, es presente, es cuidadoso. Estoy aquí, aprendiendo a quererte como mereces: sin forzar, pero con todo el corazón.",
+            "Gracias por dejarme volver a acercarme poquito a poco. Eres lo más bonito que me ha pasado… y lo más bonito que espero siga pasando.<br><br>Te amo, Tanita. Siempre. <br> - Netito"
+        ];
+
+        let indice = 0;
+
+        function siguienteParte() {
+            const cuadro = document.getElementById('cloud-box');
+            const texto = document.getElementById('texto-carta');
+            
+            cuadro.style.opacity = 0;
+            cuadro.style.transform = "translateY(-20px)";
+            
+            setTimeout(() => {
+                if (indice < fragmentos.length) {
+                    texto.innerHTML = fragmentos[indice];
+                    indice++;
+                } else {
+                    texto.innerHTML = "Fin de la carta... pero no de nuestra historia. 💙";
+                    document.querySelector('.btn-next').style.display = 'none';
+                }
+                cuadro.style.opacity = 1;
+                cuadro.style.transform = "translateY(0)";
+            }, 500);
+        }
+    </script>
+</body>
+</html>
