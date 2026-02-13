@@ -5,219 +5,103 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para mi Tanita 🌅</title>
     <style>
-        :root {
-            --sky-top: #ff7e5f;
-            --sky-bottom: #feb47b;
-            --text-color: #2c3e50;
-        }
+        body { margin: 0; padding: 0; overflow: hidden; background: #ff9a9e; font-family: 'Georgia', serif; }
+        .escenario { position: relative; width: 100vw; height: 100vh; background: linear-gradient(180deg, #ff5e62 0%, #ff9966 50%, #feb47b 100%); display: flex; justify-content: center; align-items: center; }
+        
+        /* El Sol */
+        .sol { position: absolute; bottom: 20%; width: 200px; height: 200px; background: #fffde1; border-radius: 50%; box-shadow: 0 0 60px #ffcc33; z-index: 1; }
 
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background: linear-gradient(to bottom, #ff7e5f, #feb47b, #ffcc33);
-            font-family: 'Georgia', serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+        /* El Pasto */
+        .pasto { position: absolute; bottom: 0; width: 100%; height: 25%; background: #7cbc51; border-top-left-radius: 50% 20%; border-top-right-radius: 50% 20%; z-index: 2; }
 
-        /* ESCENARIO: El Atardecer */
-        .sun {
-            position: absolute;
-            bottom: 20%;
-            width: 150px;
-            height: 150px;
-            background: #fff5e6;
-            border-radius: 50%;
-            box-shadow: 0 0 50px #ffd27d;
-        }
+        /* El Árbol */
+        .arbol { position: absolute; bottom: 15%; left: 10%; width: 300px; height: 450px; z-index: 3; }
 
-        /* EL ÁRBOL */
-        .tree {
-            position: absolute;
-            bottom: 10%;
-            left: 10%;
-            width: 20px;
-            height: 300px;
-            background: #4d2600;
-            z-index: 5;
-        }
-        .tree::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            left: -110px;
-            width: 250px;
-            height: 200px;
-            background: #2d5a27;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            box-shadow: 10px 10px 30px rgba(0,0,0,0.2);
-        }
+        /* Los Columpios y Personajes */
+        .columpios-container { position: absolute; bottom: 22%; left: 30%; display: flex; gap: 50px; z-index: 4; }
+        .columpio { position: relative; width: 60px; height: 180px; transform-origin: top center; animation: swing 4s infinite ease-in-out; }
+        .cuerda { position: absolute; width: 2px; height: 100%; background: #4d2600; left: 50%; }
+        .asiento { position: absolute; bottom: 0; width: 40px; height: 8px; background: #4d2600; left: 10px; }
+        
+        @keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 
-        /* COLUMPIOS */
-        .rope {
-            position: absolute;
-            width: 2px;
-            height: 120px;
-            background: #331a00;
-            top: 20px;
-            transform-origin: top center;
-            animation: swing 3s infinite ease-in-out;
-        }
-        .rope.left { left: -40px; }
-        .rope.right { left: 40px; }
+        /* La Nube Mensajera */
+        .nube-container { position: absolute; top: 10%; right: 10%; width: 400px; z-index: 10; cursor: pointer; }
+        .nube { background: white; padding: 30px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; transition: 0.5s; }
+        .nube:after { content: ''; position: absolute; bottom: -20px; left: 50px; border-width: 20px 20px 0; border-style: solid; border-color: white transparent; }
+        
+        .btn-next { background: #ff5e62; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 15px; font-weight: bold; }
 
-        .seat {
-            position: absolute;
-            bottom: 0;
-            width: 30px;
-            height: 8px;
-            background: #331a00;
-            left: -14px;
-        }
-
-        /* MUÑEQUITOS */
-        .person {
-            position: absolute;
-            bottom: 8px;
-            width: 12px;
-            height: 25px;
-            background: #000;
-            border-radius: 5px;
-            left: 9px;
-        }
-        .person::after {
-            content: '👤';
-            font-size: 15px;
-            position: absolute;
-            top: -15px;
-            left: -3px;
-        }
-
-        @keyframes swing {
-            0% { transform: rotate(-10deg); }
-            50% { transform: rotate(10deg); }
-            100% { transform: rotate(-10deg); }
-        }
-
-        /* NUBES DE TEXTO (INTERACTIVO) */
-        .cloud-container {
-            position: absolute;
-            top: 15%;
-            width: 80%;
-            max-width: 500px;
-            z-index: 100;
-        }
-
-        .cloud {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 30px;
-            border-radius: 100px;
-            position: relative;
-            box-shadow: 10px 10px 0 rgba(0,0,0,0.05);
-            text-align: center;
-            min-height: 150px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.5s;
-        }
-
-        .btn-next {
-            margin-top: 15px;
-            padding: 8px 20px;
-            background: #ff7e5f;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* TEXTO ESTÁTICO */
-        .static-poem {
-            position: absolute;
-            bottom: 5%;
-            right: 5%;
-            width: 250px;
-            font-size: 0.85em;
-            color: #fff;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
-            font-style: italic;
-        }
-
-        /* ELEMENTOS VOLADORES */
-        .butterfly { position: absolute; animation: fly 10s infinite linear; font-size: 20px; }
-        @keyframes fly {
-            0% { transform: translate(0,0) rotate(0); }
-            50% { transform: translate(100px, -50px) rotate(20deg); }
-            100% { transform: translate(200px, 0) rotate(0); }
-        }
-
+        /* Texto estático */
+        .poema-estatico { position: absolute; bottom: 5%; right: 5%; width: 300px; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); font-style: italic; z-index: 5; text-align: right; }
     </style>
 </head>
 <body>
 
-    <div class="sun"></div>
+<div class="escenario">
+    <div class="sol"></div>
+    
+    <svg class="arbol" viewBox="0 0 200 300">
+        <rect x="85" y="150" width="30" height="150" fill="#5d3a1a" />
+        <circle cx="70" cy="120" r="60" fill="#4e9d32" />
+        <circle cx="130" cy="120" r="60" fill="#4e9d32" />
+        <circle cx="100" cy="70" r="70" fill="#6dbd45" />
+    </svg>
 
-    <div class="tree">
-        <div class="rope left">
-            <div class="seat"><div class="person"></div></div>
+    <div class="columpios-container">
+        <div class="columpio">
+            <div class="cuerda"></div>
+            <div class="asiento"></div>
+            <div style="position:absolute; bottom:8px; left:12px; font-size:30px;">👦</div>
         </div>
-        <div class="rope right">
-            <div class="seat"><div class="person"></div></div>
+        <div class="columpio" style="animation-delay: -2s;">
+            <div class="cuerda"></div>
+            <div class="asiento"></div>
+            <div style="position:absolute; bottom:8px; left:12px; font-size:30px;">👧</div>
         </div>
     </div>
 
-    <div class="static-poem">
+    <div class="pasto"></div>
+
+    <div class="nube-container">
+        <div class="nube" id="nube">
+            <p id="texto" style="color: #444; line-height: 1.5;">Nita… mi Tanita hermosa,<br><br>Pulsa para leer lo que siento por ti... 💙</p>
+            <button class="btn-next" onclick="cambiarTexto()">Siguiente ☁️</button>
+        </div>
+    </div>
+
+    <div class="poema-estatico">
         "Nita, tenerte a mi lado es como ver una puesta de sol eterna: siempre tan hermosa, tan cálida... Te amo con esa misma luz infinita."
     </div>
+</div>
 
-    <div class="cloud-container">
-        <div class="cloud" id="cloud-box">
-            <p id="texto-carta">Nita… mi Tanita hermosa,<br><br>No sé ni por dónde empezar... (Haz clic para leer)</p>
-            <button class="btn-next" onclick="siguienteParte()">Siguiente Nube ☁️</button>
-        </div>
-    </div>
+<script>
+    const frases = [
+        "Volverte a ver, volver a escucharte... sigue siendo igual de fuerte que la primera vez. Mi corazón se acelera exactamente igual.",
+        "Sé que tenemos un pasado, con días preciosos y otros que duelen. No quiero borrarlo, es parte de lo que hoy somos.",
+        "Quiero descubrir a la nueva Nita, a esa mujer increíble en la que te has convertido. Esa niña con luz en los ojos y madurez que me enamora.",
+        "No tengo prisa. Solo deseo estar a tu lado mientras las cosas se van dando. Porque lo más importante es verte feliz.",
+        "Eres mi complemento. Cuando estás cerca todo tiene más color, más sentido, más calor.",
+        "Mi amor por ti es real, presente y cuidadoso. Estoy aquí aprendiendo a quererte como mereces.",
+        "Gracias por dejarme volver a acercarme. Eres lo más bonito que me ha pasado y lo que espero siga pasando.<br><br>Te amo, Tanita. — Netito"
+    ];
+    let i = 0;
+    function cambiarTexto() {
+        const nube = document.getElementById('nube');
+        const txt = document.getElementById('texto');
+        nube.style.opacity = 0;
+        setTimeout(() => {
+            if(i < frases.length) {
+                txt.innerHTML = frases[i];
+                i++;
+            } else {
+                txt.innerHTML = "Siempre serás mi hogar. 💙";
+                document.querySelector('.btn-next').style.display = 'none';
+            }
+            nube.style.opacity = 1;
+        }, 400);
+    }
+</script>
 
-    <div class="butterfly" style="top:20%; left:15%;">🦋</div>
-    <div class="butterfly" style="top:40%; left:50%; animation-delay: 2s;">🐦</div>
-
-    <script>
-        const fragmentos = [
-            "Volverte a ver, volver a escucharte... sigue siendo igual de fuerte que la primera vez. Mi corazón se acelera igual, sonrío como idiota sin poder evitarlo. Eres de las pocas personas que todavía logra ponerme nervioso.",
-            "Sé que tenemos un pasado, con días preciosos y otros que duelen. No quiero borrarlo, es parte de lo que somos. Por eso, porque te amo, estoy aquí tratando de conocerte de nuevo, desde donde estamos ahora.",
-            "Quiero descubrir a la nueva Nita, a esa mujer increíble en la que te has convertido. Esa niña que sigue teniendo la misma luz en los ojos, pero con una madurez que me enamora aún más.",
-            "No tengo prisa. Solo deseo estar a tu lado mientras las cosas se van dando. Porque cuando te amo como yo, lo más importante no es 'tenerte', sino verte feliz, aunque sea de cerca o de lejos.",
-            "Eres mi complemento, Nita. Cuando estás cerca todo tiene más color, más sentido, más calor. Y cuando no estás, sigo llevando un pedacito de ti en todo lo que hago.",
-            "Mi amor por ti no es nostalgia ni capricho. Es real, es presente, es cuidadoso. Estoy aquí, aprendiendo a quererte como mereces: sin forzar, pero con todo el corazón.",
-            "Gracias por dejarme volver a acercarme poquito a poco. Eres lo más bonito que me ha pasado… y lo más bonito que espero siga pasando.<br><br>Te amo, Tanita. Siempre. <br> - Netito"
-        ];
-
-        let indice = 0;
-
-        function siguienteParte() {
-            const cuadro = document.getElementById('cloud-box');
-            const texto = document.getElementById('texto-carta');
-            
-            cuadro.style.opacity = 0;
-            cuadro.style.transform = "translateY(-20px)";
-            
-            setTimeout(() => {
-                if (indice < fragmentos.length) {
-                    texto.innerHTML = fragmentos[indice];
-                    indice++;
-                } else {
-                    texto.innerHTML = "Fin de la carta... pero no de nuestra historia. 💙";
-                    document.querySelector('.btn-next').style.display = 'none';
-                }
-                cuadro.style.opacity = 1;
-                cuadro.style.transform = "translateY(0)";
-            }, 500);
-        }
-    </script>
 </body>
 </html>
